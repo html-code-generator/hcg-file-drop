@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hcg-file-drop demo</title>
+<link rel="stylesheet" href="hcg-file-drop.css">
+<style>
+  body { font-family: system-ui, Arial, sans-serif; margin: 24px; color: #222; max-width: 640px; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 15px; margin-top: 28px; }
+  p { font-size: 13px; color: #555; line-height: 1.55; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  button {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #fff;
+    cursor: pointer;
+  }
+  .output {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #f9fafb;
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    white-space: pre-wrap;
+    min-height: 48px;
+    color: #374151;
+  }
+</style>
+</head>
+<body>
+
+<h1>hcg-file-drop demo</h1>
+<p>Drag and drop or click to browse. Types: image/*, .pdf, .txt, .json. Max 5 files.</p>
+
+<h2>Upload</h2>
+<div id="upload-container"></div>
+
+<h2>onFilesChange output</h2>
+<div class="output" id="upload-output">Upload files to see output here.</div>
+<div class="btn-row">
+  <button type="button" id="reset-btn">Reset</button>
+  <button type="button" id="toggle-btn">Disable</button>
+</div>
+
+<script src="hcg-file-drop.js"></script>
+<script>
+const uploader = hcgFileDrop(
+  document.getElementById("upload-container"),
+  {
+    allowedTypes: ["image/*", ".pdf", ".txt", ".json"],
+    maxFiles: 5,
+    showFileList: true,
+    onFilesChange: (files) => {
+      const out = document.getElementById("upload-output");
+      if (files.length === 0) {
+        out.textContent = "Upload files to see output here.";
+        return;
+      }
+      out.textContent = JSON.stringify(
+        files.map((f) => ({ name: f.name, type: f.type, size: f.size })),
+        null,
+        2
+      );
+    },
+  }
+);
+
+document.getElementById("reset-btn").addEventListener("click", () => {
+  uploader.reset();
+  document.getElementById("upload-output").textContent = "Upload files to see output here.";
+});
+
+document.getElementById("toggle-btn").addEventListener("click", (e) => {
+  if (uploader.isDisabled()) {
+    uploader.enable();
+    e.target.textContent = "Disable";
+  } else {
+    uploader.disable();
+    e.target.textContent = "Enable";
+  }
+});
+</script>
+
+</body>
+</html>

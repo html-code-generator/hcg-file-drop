@@ -1,0 +1,34 @@
+{
+  "name": "hcg-file-drop",
+  "version": "1.0.0",
+  "description": "Lightweight dependency-free vanilla JavaScript drag-and-drop file upload widget with type filtering, file limit, duplicate detection, removable file list, and disabled state.",
+  "main": "hcg-file-drop.js",
+  "files": [
+    "hcg-file-drop.js",
+    "hcg-file-drop.min.js",
+    "hcg-file-drop.css",
+    "file-drop.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "file-upload",
+    "drag-and-drop",
+    "dropzone",
+    "file-drop",
+    "vanilla-js",
+    "javascript",
+    "no-dependencies",
+    "ui-component"
+  ],
+  "homepage": "https://www.html-code-generator.com/javascript/file-drop-library",
+  "bugs": {
+    "url": "https://github.com/html-code-generator/hcg-file-drop/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/html-code-generator/hcg-file-drop.git"
+  },
+  "license": "MIT",
+  "author": "HTML Code Generator (https://www.html-code-generator.com/)"
+}
